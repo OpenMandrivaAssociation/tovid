@@ -4,8 +4,7 @@
 Name:		tovid
 Summary:	Video disc authoring tools
 Version:	0.34
-Release:	3
-
+Release:	4
 Source:		http://tovid.googlecode.com/files/%{name}-%{version}.tar.gz
 URL:		https://tovid.sourceforge.net/
 License:	GPLv2+
