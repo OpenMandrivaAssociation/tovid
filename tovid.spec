@@ -39,6 +39,10 @@ Note: Some features will be unavailable unless you also install the
 
 %prep
 %setup -q
+# The helper scripts are data, not a library. Keep them out of the lib directory.
+sed -i "s|os.path.join(self.prefix, 'lib', 'tovid')|os.path.join(self.prefix, 'share', 'tovid')|" src/tovid
+sed -i "s|('lib/tovid'|('share/tovid'|" setup.py
+sed -i "s|os.path.join(prefix, 'lib', 'tovid'|os.path.join(prefix, 'share', 'tovid'|g" setup.py
 
 %build
 ./setup.py build
@@ -46,11 +50,11 @@ Note: Some features will be unavailable unless you also install the
 %install
 ./setup.py install --prefix=%{_prefix} --root=%{buildroot}
 
-rm -f %{buildroot}%{_libdir}/%{name}/.install.log
+rm -f %{buildroot}%{_datadir}/%{name}/.install.log
 
 %files
 %doc AUTHORS ChangeLog NEWS README
-%{_prefix}/lib/%{name}
+%{_datadir}/%{name}
 %{_bindir}/*
 %{_mandir}/man1/*
 %{_datadir}/applications/*.desktop
