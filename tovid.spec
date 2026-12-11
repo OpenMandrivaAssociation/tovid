@@ -14,7 +14,7 @@ BuildRequires:	python
 BuildRequires:	python%{pyver}dist(setuptools)
 BuildRequires:	desktop-file-utils
 Requires:	python
-Requires:	wxPythonGTK
+Requires:	tkinter
 Requires:	mplayer mencoder
 Requires:	mjpegtools
 Requires:	imagemagick
