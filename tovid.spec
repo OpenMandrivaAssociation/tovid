@@ -12,7 +12,6 @@ Group:		Video
 BuildRequires:	imagemagick
 BuildRequires:	python
 BuildRequires:	python%{pyver}dist(setuptools)
-BuildRequires:	txt2tags
 BuildRequires:	desktop-file-utils
 Requires:	python
 Requires:	wxPythonGTK
